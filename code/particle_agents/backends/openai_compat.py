@@ -7,6 +7,8 @@ Environment variables
     PA_RPM          requests per minute sent by this process (default 100)
     PA_TEMPERATURE  requested sampling temperature (default 1.0)
     PA_MAX_TOKENS   limit of output tokens (default 20000)
+    PA_REASONING_EFFORT  requested reasoning effort, sent as "reasoning_effort" (default "xhigh"; the runs reported
+                    in the paper used "low"); set it to an empty string to leave the field out
     PA_EXTRA_BODY   JSON object merged into every request body, for fields that are specific to an interface or a
                     model (default: nothing)
 
@@ -38,6 +40,7 @@ class OpenAICompatBackend:
         self.rpm = float(os.environ.get("PA_RPM", 100))
         self.temperature = float(os.environ.get("PA_TEMPERATURE", 1.0))
         self.max_tokens = int(os.environ.get("PA_MAX_TOKENS", 20000))
+        self.effort = os.environ.get("PA_REASONING_EFFORT", "xhigh").strip()
         self.extra = json.loads(os.environ.get("PA_EXTRA_BODY", "{}"))
         self.stats = dict(sent=0, ok=0, rate_limited=0, errors=0)
         self._lock = threading.Lock()
@@ -59,7 +62,7 @@ class OpenAICompatBackend:
     def _post(self, messages, tools):
         """One request; up to six tries on transport errors. Returns the decoded JSON or {"error": ...}."""
         body = {"model": self.model, "messages": messages, "max_tokens": self.max_tokens, "temperature": self.temperature,
-                "stream": False, **self.extra}
+                "stream": False, **({"reasoning_effort": self.effort} if self.effort else {}), **self.extra}
         if tools:
             body.update(tools=tools, tool_choice="auto")
         last = "retries exhausted"
