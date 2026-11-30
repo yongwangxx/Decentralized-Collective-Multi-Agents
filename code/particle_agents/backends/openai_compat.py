@@ -7,8 +7,8 @@ Environment variables
     PA_RPM          requests per minute sent by this process (default 100)
     PA_TEMPERATURE  requested sampling temperature (default 1.0)
     PA_MAX_TOKENS   limit of output tokens (default 20000)
-    PA_REASONING_EFFORT  requested reasoning effort, sent as "reasoning_effort" (default "xhigh"; the runs reported
-                    in the paper used "low"); set it to an empty string to leave the field out
+    PA_REASONING_EFFORT  requested reasoning effort, sent as "reasoning_effort" (default "xhigh"); an empty
+                    string leaves the field out
     PA_EXTRA_BODY   JSON object merged into every request body, for fields that are specific to an interface or a
                     model (default: nothing)
 

@@ -107,8 +107,7 @@ python scripts/run_roles_single.py --backend openai --test local_optimum --varia
 | `PA_EXTRA_BODY` | JSON merged into every request body, for fields specific to an interface or a model | nothing |
 
 The key is read from the environment when a request is sent and is not written to any file. Reasoning text, where the
-interface returns it, is stored in the records and is never used to determine the answer. The runs reported in the
-paper used reasoning effort `low`; set `PA_REASONING_EFFORT=low` to repeat them with the same setting.
+interface returns it, is stored in the records and is never used to determine the answer.
 
 ### Your own backend (`--backend <module>:<Class>`)
 
